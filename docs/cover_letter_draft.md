@@ -1,7 +1,7 @@
 # Cover Letter — P1 (CMPB)
 
 > 投稿时填写方括号项：日期、通讯作者姓名/单位/邮箱、稿件编号（投稿后补）。
-> 本稿为**双盲投稿**：本函与标题页（Title Page）对审稿人隐藏；盲稿（Blinded Manuscript）须删除全部身份信息（医院名、城市、伦理批号、作者名、"our 2022 cohort"等自我指称）。
+> 说明：本函为**单/双盲可切换**——若选双盲，盲稿不含身份信息、作者信息只在独立 Title Page；本函与 Title Page 对审稿人隐藏。
 
 ---
 
@@ -12,38 +12,39 @@ Editor-in-Chief
 
 Dear Editor,
 
-Please find enclosed our manuscript entitled **"A Label-Ambiguity-Aware Explainable Multi-View Ensemble Learning Framework for Subthreshold Depression Risk Stratification in College Students"** for consideration as an original article in *Computer Methods and Programs in Biomedicine*.
+We would like to submit our original research manuscript entitled "A Label-Ambiguity-Aware Explainable Multi-View Ensemble Learning Framework for Subthreshold Depression Risk Stratification in College Students" for consideration for publication in *Computer Methods and Programs in Biomedicine*.
 
-**What the study contributes.**
-Campus depression screening almost universally applies a single cutoff on the Self-Rating Depression Scale (SDS ≥ 53), which discards the graded risk carried by students just below the line. We formulate subthreshold depression screening as an ambiguity-aware risk-stratification problem and propose a label-ambiguity-aware multi-view ensemble that (i) derives a zero-leakage soft label from cross-view agreement, (ii) yields calibrated, interpretable risk probabilities, and (iii) recovers a *double-subthreshold* subgroup—84 students below both the SDS (53) and SAS (50) cutoffs yet in the top 10% of ensemble risk—whom no cutoff rule can see. We regard this clinical recovery, together with calibration, a 20-item deployable short form (LAA-SF20), and SHAP/decision-curve interpretability, as the study's central contribution; the modest AUC gain over baselines (soft- vs hard-label stacking Δ = 0.0059, 95% CI 0.0003–0.0115, DeLong p = 0.040; overall AUC 0.941, 95% CI 0.931–0.951) is reported as supporting, not headline, evidence.
+Subthreshold depressive symptoms are common among college students and represent an important mental health concern, yet conventional screening based on a single cutoff score may overlook students with clinically relevant but borderline symptom profiles. In this study, we propose a label-ambiguity-aware explainable multi-view ensemble framework that reformulates subthreshold depression screening as an uncertain-supervision problem rather than a strict binary classification task.
 
-**External validation status — already started, not feared.**
-We wish to be transparent that this manuscript builds directly on our 2022 cohort study [3] rather than analysing a single cohort in isolation. We have **already completed a preliminary external validation** on an independent, openly licensed cohort—the Xinxiang Medical University student cohort (n = 24,292; CC BY 4.0), roughly 16× the present sample size [47]. Using the same no-outcome-leakage framework with a four-view set (GAD-7, PSS-10, ISI, mean response time) and the PHQ-9 ≥ 10 label, out-of-fold discrimination remained high (AUC 0.966) and the double-subthreshold procedure flagged 1,993 students below both PHQ-9 and GAD-7 cutoffs whose subthreshold risk sat markedly above the remaining screen-negatives—reproducing the core subthreshold-recovery finding (detailed in Section 4.1). We are not reticent about external validation; a full same-instrument, large-scale replication is already underway—we have acquired the necessary data and are actively conducting the harmonized analysis. Should the reviewers request it, we are fully prepared to expand this validation into the main text or full supplementary material during revision. The accompanying external-validation diagnostics (discrimination, calibration, decision-curve, and gray-zone scatter) are prepared and can be supplied on request.
+The main contribution of this work is not the introduction of a new individual machine learning algorithm, but the integration of several methodological components into a coherent framework designed for psychological screening. Specifically, we derive a no-outcome-leakage soft label from cross-view agreement to represent the uncertainty inherent in cutoff-based labels, construct multi-view psychological representations from complementary domains (resilience, attentional bias, personality, and anxiety), and integrate these views through a calibrated stacking ensemble. The framework further incorporates disagreement-based routing and SHAP-based interpretation to support transparent, clinically actionable use. A key practical output is a 20-item deployable short form—the Label-Ambiguity-Aware Short Form (LAA-SF20)—distilled by nested cross-validation, together with decision-curve analysis quantifying its net clinical benefit.
 
-**Methodological note for reviewers.**
-Given the sample size (N = 1,498) and low-dimensional tabular psychometric inputs, we deliberately use interpretable classical learners (random forests + regularized logistic-regression stacking) rather than deep learning; we also include a multilayer-perceptron baseline that attains the lowest AUC of all compared models, confirming that deep learning offers no advantage at this scale and regime. The framework's value is in how established components are assembled and directed at the reformulated objective (a cross-view-agreement soft label and a subthreshold-recovery term), following established prescriptions for nested cross-validation [24] and transparent, multi-dimensional modelling [25,26].
+Our results show that the proposed framework achieves strong discriminative performance (AUC 0.941, 95% CI 0.931–0.951) while recovering a subgroup of 84 students who fall below both the depression (SDS 53) and anxiety (SAS 50) cutoffs yet rank in the top 10% of ensemble risk—a high-burden, actionable group that no cutoff rule can identify. Beyond discrimination, the framework delivers well-calibrated risk probabilities (Brier 0.0919) and interpretable, view-level associations between psychological domains and predictions, supporting its potential as an auxiliary tool for campus mental-health risk identification.
 
-**Fit with the journal.**
-The work sits squarely at the intersection of machine learning and biomedical decision support that the journal serves: a deployable, interpretable screening tool whose clinical utility is quantified by decision-curve analysis and whose risk stratification is grounded in established psychological instruments. We believe it will interest the journal's readership of clinically oriented methodologists.
+We have also completed a preliminary external validation on an independent, openly licensed cohort (the Xinxiang Medical University student cohort, n = 24,292; CC BY 4.0), approximately 16× the size of the present sample. Using the same no-leakage framework with a four-view set (GAD-7, PSS-10, ISI, response time) and a PHQ-9 ≥ 10 label, out-of-fold discrimination remained high (AUC 0.966) and the double-subthreshold procedure flagged 1,993 students below both PHQ-9 and GAD-7 cutoffs whose subthreshold risk clearly exceeded the remaining screen-negatives—reproducing the core finding. A full same-instrument replication is underway; we have acquired the data and are conducting the harmonized analysis, and we are prepared to expand this validation in revision should reviewers request it.
 
-**Ethics, originality, and double-blind compliance.**
-The study was approved by the Medical Ethics Committee of Tianjin Anding Hospital (approval No. (2022) Ethics Review Section (2022-02), dated 10 February 2022) and conducted per the Declaration of Helsinki; written informed consent was obtained from all participants. The manuscript is original, not under consideration elsewhere, and complies with the journal's double-blind policy: all identifying information is withheld from the blinded manuscript and provided only in the separate Title Page. A domestic large language model assisted with language polishing only; all analyses, computations, results, and conclusions were produced by the authors from the original dataset.
+We believe this manuscript aligns well with the aims and scope of *Computer Methods and Programs in Biomedicine*, particularly its interest in innovative computational methods, machine learning, and clinically relevant biomedical applications. Compared with studies that focus mainly on prediction accuracy, our work addresses the methodological challenge of ambiguous labels in real-world psychological screening and provides an interpretable framework bridging computational modeling and mental-health assessment. Given the sample size (N = 1,498) and low-dimensional tabular inputs, we deliberately use interpretable classical learners (random forests with regularized logistic-regression stacking) rather than deep learning; a multilayer-perceptron baseline attained the lowest AUC of all compared models, confirming that depth offers no advantage at this scale.
 
-**Suggested reviewers.**
-We suggest the following researchers, whose work aligns with the manuscript's methods or application and who we believe can give a fair, constructive assessment:
+We acknowledge the limitation that this study is based on a cross-sectional cohort and that further prospective validation will be important to establish generalizability and clinical translation. Establishing and evaluating the ambiguity-aware stratification framework is the present work's focus, providing a foundation for such follow-up.
 
-1. *Md. Monirul Islam* — Begum Rokeya University, Bangladesh. Human-in-the-loop machine learning for depression risk screening (2025). Aligns with our model-disagreement→human-review triage flag; questionnaire-based, no diagnostic-interview demands.
-2. *Ashly Jo* — Indian Institute of Information Technology Kottayam, India. Predicting depression risk in university students using ML (2026). Exact target population; applied ML-screening perspective.
+The study was approved by the Medical Ethics Committee of Tianjin Anding Hospital (approval No. (2022) Ethics Review Section (2022-02), 10 February 2022) and conducted in accordance with the Declaration of Helsinki; written informed consent was obtained from all participants. This manuscript is original, has not been published, and is not under consideration elsewhere. All authors have approved the manuscript and agree with its submission. A domestic large language model assisted with language polishing only; all analyses, computations, results, and conclusions were produced by the authors from the original dataset. In accordance with the journal's double-blind option, all identifying information is withheld from the manuscript and provided only in the separate Title Page. The authors declare no conflicts of interest.
+
+We suggest the following reviewers, whose work aligns with the manuscript's methods or application and who we believe can give a fair, constructive assessment:
+
+1. *Md. Monirul Islam* — Begum Rokeya University, Bangladesh. Human-in-the-loop machine learning for depression risk screening (2025). Aligns with our model-disagreement→human-review triage flag.
+2. *Ashly Jo* — Indian Institute of Information Technology Kottayam, India. Predicting depression risk in university students using ML (2026). Exact target population.
 3. *Abid Malik* — Health Services Academy, Islamabad, Pakistan. Explainable ML models as a screening tool for anxiety (2026). Matches our anxiety-dominant, explainable screener framing.
-4. *Mowafa Househ* — King Saud bin Abdulaziz University for Health Sciences, Saudi Arabia. Machine-learning models to detect anxiety and depression (CMPB, 2022). In-journal author; knows the applied bar; method-aligned.
+4. *Mowafa Househ* — King Saud bin Abdulaziz University for Health Sciences, Saudi Arabia. ML models to detect anxiety and depression (*CMPB*, 2022). In-journal author; method-aligned.
 5. *Ao Li* — ML-derived questionnaire for screening (BASH-GN, 2022). Directly parallels our LAA-SF20 short-form contribution.
-6. *Zilu Liang* — Kyoto University of Advanced Science, Japan. Decision-threshold optimization in ML models for mental-health screening (2026). Aligns with our cutoff/label-ambiguity theme.
+6. *Zilu Liang* — Kyoto University of Advanced Science, Japan. Decision-threshold optimization in ML for mental-health screening (2026). Aligns with our cutoff/label-ambiguity theme.
 
-(We would prefer to avoid reviewers whose recent work is exclusively deep-learning architectures, as they may under-weight the clinical-utility and interpretability contributions that are central to this paper; we also ask that reviewers with a direct prior collaboration with the authors be excluded.)
+(We would prefer to avoid reviewers whose recent work is exclusively deep-learning architectures, as they may under-weight the clinical-utility and interpretability contributions central to this paper.)
 
-We thank you for your consideration and look forward to your decision.
+Thank you for your consideration of our manuscript. We appreciate the opportunity to have our work evaluated by the editorial team and reviewers.
 
 Sincerely,
-[Corresponding author name]
+
+[Corresponding Author Name]
 [Affiliation]
 [Email]
+
+On behalf of all authors

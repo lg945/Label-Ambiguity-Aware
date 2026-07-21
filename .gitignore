@@ -44,3 +44,6 @@ __pycache__/
 
 # ===== Compiled artifact =====
 cj.jar
+
+# Cover letter 不入库（投稿件，按需本地保管）
+docs/cover_letter*
