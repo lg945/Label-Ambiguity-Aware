@@ -47,3 +47,12 @@ cj.jar
 
 # Cover letter 不入库（投稿件，按需本地保管）
 docs/cover_letter*
+
+# ===== Local manuscript markdown & doc-conversion pipeline (NOT part of the code repo) =====
+# 这些是本地 md→docx 转换与投稿件源文件，不是论文分析代码，不进仓库。
+paper/
+scripts/
+docs/
+STATUS.md
+README.md
+analysis/gen_blind_titlepage.py
