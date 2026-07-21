@@ -1,0 +1,78 @@
+{
+  "reference_subgroup_n": 84,
+  "all15": {
+    "CDRISC+APNI+SAS": {
+      "auc": 0.9322,
+      "recover": 57
+    },
+    "APNI+EPQ+SAS": {
+      "auc": 0.9322,
+      "recover": 58
+    },
+    "CDRISC+APNI+EPQ+SAS": {
+      "auc": 0.9322,
+      "recover": 56
+    },
+    "CDRISC+EPQ+SAS": {
+      "auc": 0.9296,
+      "recover": 60
+    },
+    "CDRISC+SAS": {
+      "auc": 0.9289,
+      "recover": 60
+    },
+    "APNI+SAS": {
+      "auc": 0.9281,
+      "recover": 58
+    },
+    "EPQ+SAS": {
+      "auc": 0.928,
+      "recover": 50
+    },
+    "SAS": {
+      "auc": 0.9221,
+      "recover": 47
+    },
+    "CDRISC+APNI+EPQ": {
+      "auc": 0.862,
+      "recover": 29
+    },
+    "APNI+EPQ": {
+      "auc": 0.8521,
+      "recover": 28
+    },
+    "CDRISC+EPQ": {
+      "auc": 0.8395,
+      "recover": 24
+    },
+    "CDRISC+APNI": {
+      "auc": 0.8292,
+      "recover": 25
+    },
+    "EPQ": {
+      "auc": 0.7928,
+      "recover": 16
+    },
+    "APNI": {
+      "auc": 0.7919,
+      "recover": 22
+    },
+    "CDRISC": {
+      "auc": 0.7697,
+      "recover": 18
+    }
+  },
+  "leave_one_out_delta": {
+    "CDRISC": 0.0,
+    "APNI": 0.0026,
+    "EPQ": 0.0,
+    "SAS": 0.0702
+  },
+  "all4_auc": 0.9322,
+  "sas_only_auc": 0.9221,
+  "sas_incremental_auc": {
+    "CDRISC": 0.0068,
+    "APNI": 0.006,
+    "EPQ": 0.0059
+  }
+}

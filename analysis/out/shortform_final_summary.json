@@ -1,0 +1,36 @@
+{
+  "auc_full_nested": 0.9272949839276371,
+  "auc_fwd_nested": 0.9324381400912014,
+  "auc_samefold_optimistic": 0.9418956043956045,
+  "optimism_bias": 0.009457464304403085,
+  "composition": {
+    "CDRISC": 4,
+    "APNI": 1,
+    "EPQ": 5,
+    "SAS": 10
+  },
+  "final_items": [
+    "SAS14",
+    "SAS19",
+    "SAS9",
+    "SAS8",
+    "APNI9",
+    "SAS5",
+    "SAS3",
+    "CDRISC20",
+    "CDRISC16",
+    "EPQ24",
+    "EPQ17",
+    "SAS13",
+    "SAS15",
+    "EPQ3",
+    "CDRISC24",
+    "EPQ21",
+    "SAS12",
+    "SAS16",
+    "CDRISC13",
+    "EPQ7"
+  ],
+  "in_all5_outer_folds": 10,
+  "ge4_outer_folds": 11
+}

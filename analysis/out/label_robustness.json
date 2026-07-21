@@ -1,0 +1,20 @@
+{
+  "SDS>=53": {
+    "prevalence": 588,
+    "n_subgroup": 91,
+    "jaccard_vs_SDS": 1.0,
+    "auc_ensemble_vs_anchor": 0.940784555580474
+  },
+  "SAS>=50": {
+    "prevalence": 464,
+    "n_subgroup": 104,
+    "jaccard_vs_SDS": 0.16071428571428573,
+    "auc_ensemble_vs_anchor": 0.9601376475688654
+  },
+  "Composite>=2": {
+    "prevalence": 564,
+    "n_subgroup": 94,
+    "jaccard_vs_SDS": 0.6228070175438597,
+    "auc_ensemble_vs_anchor": 0.943845201755585
+  }
+}

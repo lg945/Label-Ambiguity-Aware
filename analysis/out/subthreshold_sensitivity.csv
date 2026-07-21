@@ -1,0 +1,5 @@
+quantile,flagged_n,SDSbz_mean,SASbz_mean,SDSbz_mean_other_negatives,SAS_only_recovered,SAS_only_recovery_frac
+0.05,42,46.88,44.7,41.03,20,0.476
+0.1,84,46.99,44.6,40.72,47,0.56
+0.15,126,46.77,43.72,40.42,73,0.579
+0.2,168,46.34,43.21,40.16,101,0.601

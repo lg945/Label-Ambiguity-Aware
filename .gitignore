@@ -1,0 +1,34 @@
+# ===== Sensitive data — NEVER commit (mental-health dataset) =====
+data/
+
+# ===== Large regenerable figure assets (88 MB) — rebuilt from analysis/*.py =====
+analysis/figures/
+
+# ===== External-validation derived artifacts (1 MB npz + logs) =====
+analysis/out/external/
+
+# ===== Model / large binary artifacts =====
+analysis/out/*.npz
+analysis/out/*.npy
+analysis/out/oof*
+
+# ===== Logs & raster outputs not needed for a code repo =====
+analysis/out/*.log
+analysis/out/*.png
+analysis/out/reftext/
+analysis/out/refs_P1.xlsx
+
+# ===== Stale / backup / temp Word copies =====
+paper/*副本*
+paper/*.bak
+paper/*.docx
+
+# ===== Python caches =====
+__pycache__/
+*.pyc
+
+# ===== Local per-workspace memory (not project source) =====
+.workbuddy/
+
+# ===== Compiled artifact =====
+cj.jar

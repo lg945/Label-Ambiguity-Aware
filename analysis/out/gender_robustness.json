@@ -1,0 +1,39 @@
+{
+  "overall_auc": 0.940784555580474,
+  "by_sex": {
+    "male": {
+      "n": 570,
+      "dep_rate": 0.4456140350877193,
+      "n_dep": 254,
+      "auc": 0.952431974484202,
+      "auc_95ci": [
+        0.9355,
+        0.9691
+      ],
+      "brier_calibrated": 0.09344484974020091
+    },
+    "female": {
+      "n": 928,
+      "dep_rate": 0.3599137931034483,
+      "n_dep": 334,
+      "auc": 0.9317980201213734,
+      "auc_95ci": [
+        0.916,
+        0.9465
+      ],
+      "brier_calibrated": 0.1101685022187319
+    }
+  },
+  "double_subthreshold": {
+    "definition": "SDSbz<53 & SASbz<50 & ensemble risk >= 90th pct of that subpop (pooled)",
+    "threshold": 0.36798914949476136,
+    "n_total": 84,
+    "male": 27,
+    "female": 57,
+    "eligible_pool_n": 838,
+    "eligible_male": 294,
+    "eligible_female": 544,
+    "flag_rate_male": 0.09183673469387756,
+    "flag_rate_female": 0.10477941176470588
+  }
+}

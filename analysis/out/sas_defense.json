@@ -1,0 +1,11 @@
+{
+  "n_double_subthreshold": 84,
+  "all_below_sas_clinical_cutoff": true,
+  "n_below_sas_clinical_cutoff": 84,
+  "n_below_both_total": 838,
+  "sas_only_topdecile_recovered": 47,
+  "sas_only_topdecile_missed": 37,
+  "sas_only_recall": 0.56,
+  "mean_sas_model_prob_in_flagged": 0.432,
+  "mean_sas_model_prob_in_below_both": 0.127
+}
