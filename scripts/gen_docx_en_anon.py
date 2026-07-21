@@ -12,11 +12,10 @@ from docx.oxml import OxmlElement
 from PIL import Image
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# P1 blinded EN docx (only needed if we switch to a double-blind journal, e.g. iScience).
-# CMPB is single-blind, so this is a backup. Source = P1_en_anon.md (identity words stripped).
-MD_FILE = os.path.join(BASE_DIR, "paper", "P1_en_anon.md")
+# P1 blinded EN docx. Source = P1_en_blinded.md (identity words stripped for double-blind).
+MD_FILE = os.path.join(BASE_DIR, "paper", "P1_en_blinded.md")
 ARTIFACTS_DIR = os.path.join(BASE_DIR, "analysis", "figures")
-OUTPUT_FILE = os.path.join(BASE_DIR, "paper", "P1_en_anon.docx")
+OUTPUT_FILE = os.path.join(BASE_DIR, "paper", "P1_en_blinded.docx")
 
 # Figure number -> (fig_id, description, insert_after_section)
 # TODO(P1): fill in once figures exist under analysis/figures/. Empty = text-only docx.

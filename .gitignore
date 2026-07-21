@@ -4,24 +4,36 @@ data/
 # ===== Large regenerable figure assets (88 MB) — rebuilt from analysis/*.py =====
 analysis/figures/
 
-# ===== External-validation derived artifacts (1 MB npz + logs) =====
+# ===== External-validation derived artifacts =====
 analysis/out/external/
 
 # ===== Model / large binary artifacts =====
-analysis/out/*.npz
-analysis/out/*.npy
+*.npz
+*.npy
 analysis/out/oof*
 
 # ===== Logs & raster outputs not needed for a code repo =====
-analysis/out/*.log
-analysis/out/*.png
+*.log
+*.png
+*.pdf
 analysis/out/reftext/
 analysis/out/refs_P1.xlsx
+analysis/*_out.txt
+analysis/codebook_dump.txt
+analysis/out/refs_block.txt
 
-# ===== Stale / backup / temp Word copies =====
-paper/*副本*
-paper/*.bak
-paper/*.docx
+# ===== Word docs (regenerable from markdown) — excluded from code repo =====
+*.docx
+
+# ===== Reference library (managed separately, not part of code repo) =====
+CKWX/
+
+# ===== External replication repos (nested git — keep out) =====
+code_repos/
+
+# ===== Stale / backup / temp copies =====
+*副本*
+*.bak
 
 # ===== Python caches =====
 __pycache__/
