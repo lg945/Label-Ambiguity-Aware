@@ -3,6 +3,7 @@ data/
 
 # ===== Large regenerable figure assets (88 MB) — rebuilt from analysis/*.py =====
 analysis/figures/
+analysis/figures_submission.zip
 
 # ===== External-validation derived artifacts =====
 analysis/out/external/
@@ -54,5 +55,7 @@ paper/
 scripts/
 docs/
 STATUS.md
-README.md
 analysis/gen_blind_titlepage.py
+
+# ===== Local git review sandbox (审核用沙盒，不进仓库；内容=准备上传的文件集) =====
+git/

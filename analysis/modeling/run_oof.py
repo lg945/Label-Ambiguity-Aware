@@ -33,7 +33,7 @@ print("teacher p_oof done", flush=True)
 
 # ---- Step 2: per-fold ensemble OOF ----
 for i in range(5):
-    r=subprocess.run([PY,"-u",os.path.join(ROOT,"analysis","oof_worker.py"),str(i)],
+    r=subprocess.run([PY,"-u",os.path.join(ROOT,"analysis","modeling","oof_worker.py"),str(i)],
                      capture_output=True,text=True)
     print(r.stdout.strip())
     if r.returncode!=0:

@@ -1,0 +1,127 @@
+# Repository for the analysis code
+
+This repository accompanies the paper *A Label-Ambiguity-Aware Multi-View Ensemble Framework for Subthreshold Depression Screening in College Students*, submitted to *Computer Methods and Programs in Biomedicine* (CMPB).
+
+It contains the analysis scripts and numerical results used to produce the figures and tables in the paper. Raw data and manuscript files are not included.
+
+---
+
+## Repository structure
+
+```
+analysis/
+├── modeling/         Core ensemble modeling and integrated prediction
+├── audit/            Scale scoring checks, audits, and reference verification
+├── robustness/       Robustness, subgroup, and external validation
+├── shortform/        Short-form scale (LAA-SF20) design
+├── interpretability/ SHAP interpretability
+└── out/              Result tables (all numbers reported in the paper)
+```
+
+---
+
+## Scripts
+
+### `analysis/modeling/` — core ensemble modeling
+
+- `run_oof.py` — Main pipeline: computes teacher out-of-fold (OOF) predictions with a 5-fold RF300 protocol and drives `oof_worker.py` over 5 outer folds to produce the ensemble OOF, combined into `oof.npz`.
+- `oof_worker.py` — Worker for a single outer fold, using the leakage-free split prepared by `run_oof.py`.
+- `add_baselines.py` — Adds flat baselines (RF / SVM / MLP / XGBoost / LightGBM) OOF AUC for comparison.
+- `view_combos.py` — Enumerates all 2⁴−1 = 15 view combinations, reporting AUC and double-subthreshold recall per combination.
+- `c1_minimal.py` — Minimal implementation of the label-ambiguity-aware multi-view screening framework.
+- `c1_ext.py` — Extended analysis including high-feasibility item variants.
+- `threshold_sweep.py` — Sensitivity sweep of the double-subthreshold top-decile threshold.
+
+### `analysis/audit/` — scale scoring checks, audits, and reference verification
+
+- `sas_defense.py` — Empirical analysis addressing why an ensemble is used when SAS alone is strong.
+- `epq_l_check.py` — Confirms the EPQ-L item coding relation (1/2 reversed).
+- `epq_l_correction.py` — Applies the EPQ-L (0–6) coding correction.
+- `epq_l_group_analysis.py` — Group analysis of EPQ-L by depression label.
+- `epq_l_verify2.py` — Verifies EPQ-L scoring against the depression label (SDS≥53).
+- `verify_sas_audit.py` — Independent audit of SAS scoring.
+- `verify_sas_d.py` — Recomputes the SAS effect size (Cohen's *d*).
+- `verify_refs_crossref.py` — Verifies reference entries via Crossref.
+- `dump_codebook.py` — Exports the dataset item codebook.
+- `read_excel_codebook.py` — Reads the Excel codebook.
+
+### `analysis/robustness/` — robustness, subgroups, and external validation
+
+- `gender_robustness.py` — Gender-stratified robustness check.
+- `subgroup_robustness.py` — Robustness across external subgroups (residence, academic performance, etc.).
+- `seed_robustness.py` — Random-seed robustness / R² closure experiment.
+- `label_robustness.py` — Label robustness sensitivity analysis.
+- `external_validation.py` — Cross-instrument external validation on the open Xinxiang Medical University cohort (n≈24,292).
+
+### `analysis/shortform/` — short-form scale (LAA-SF20) design
+
+- `shortform_explore.py` — Systematic search over short item sets (AUC upper bound + minimal-view-coverage variants).
+- `shortform_design.py` — Design trade-offs: LAA-SF20 (greedy) vs balanced vs full SAS.
+- `shortform_nested.py` — Nested CV to lock optimistic bias and confirm the full-set ceiling.
+- `shortform_final.py` — Final LAA-SF20: nested-CV forward-greedy short form (20 items).
+- `efficiency_curve.py` — Deployment efficiency–performance trade-off curve (top-N items AUC).
+
+### `analysis/interpretability/` — SHAP interpretability
+
+- `shap_cases.py` — Case-level SHAP explanation for real double-subthreshold individuals.
+
+---
+
+## Result tables (`analysis/out/`, 25 files)
+
+**Model comparison and baselines**
+- `baseline_ml.csv` — OOF AUC of flat ML baselines (RF / SVM / MLP / XGB / LightGBM).
+- `baseline_compare.csv` — This framework vs literature ML baselines.
+- `view_combos.csv` / `view_combos.json` — All 15 view-combination AUCs + double-subthreshold recall (machine-readable version included).
+
+**Calibration and decision value**
+- `dca.csv` — Decision curve analysis net benefit.
+- `reliability_hard.csv` / `reliability_soft.csv` — Calibration curves under hard / soft labels.
+- `efficiency_curve.csv` / `efficiency_curve.json` — Deployment efficiency–performance trade-off.
+
+**Robustness outputs**
+- `gender_robustness.json` — Gender-stratified AUC / recall.
+- `subgroup_robustness.json` — Subgroup (rural/urban, academic, etc.) robustness.
+- `seed_robustness.json` / `seed_robustness_partial.json` — Seed robustness R² closure.
+- `label_robustness.json` — Label robustness sensitivity.
+- `subthreshold_sensitivity.csv` — Double-subthreshold top-decile sensitivity.
+
+**Short form (LAA-SF20)**
+- `shortform_final_summary.json` — Final LAA-SF20 20-item configuration.
+- `shortform_forward_freq.csv` — Forward-selection frequency per outer fold.
+- `shortform_item_freq.csv` — Item selection frequency.
+
+**Interpretability and diagnostics**
+- `shap_view.csv` / `shap_item.csv` — View-level / item-level SHAP attributions.
+- `shap_cases.json` — Case-level SHAP for double-subthreshold individuals.
+- `sas_defense.json` — Numbers behind the "why ensemble" analysis.
+- `uncertainty_routing.json` — Grey-zone / uncertainty routing statistics.
+- `partial_#1_significance.json` — Significance test of Proposition 1 (cross-view consensus denoising).
+
+**Overview**
+- `summary.json` — Master table of core numbers (AUC, calibration / Brier, recall, etc.).
+
+---
+
+## Reproduction
+
+Environment: Python 3.11+, with `pandas / numpy / scikit-learn / statsmodels / shap / matplotlib / openpyxl`.
+
+```bash
+# 1) Core OOF ensemble prediction (invokes modeling/oof_worker.py automatically)
+python analysis/modeling/run_oof.py
+
+# 2) Regenerate the LAA-SF20 short-form configuration
+python analysis/shortform/shortform_final.py
+
+# 3) Cross-instrument external validation
+python analysis/robustness/external_validation.py
+```
+
+All numbers reported in the paper are produced by these scripts and written to `analysis/out/`.
+
+---
+
+## Data availability
+
+The raw dataset is not publicly available due to ethical restrictions. The analysis scripts read the local `data/` directory through an absolute path; to reproduce the results, place the dataset at the corresponding path or request access from the corresponding author.
