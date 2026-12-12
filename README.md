@@ -1,6 +1,6 @@
 # Repository for the analysis code
 
-This repository accompanies the paper *A Label-Ambiguity-Aware Multi-View Ensemble Framework for Subthreshold Depression Screening in College Students*.
+This repository accompanies the paper *Label-ambiguity-aware machine learning for depression screening in college students: a methodological comparison of supervision targets for questionnaire-based risk stratification*.
 
 It contains the analysis scripts and numerical results used to produce the figures and tables in the paper. Raw data and manuscript files are not included.
 
@@ -26,11 +26,11 @@ analysis/
 
 - `run_oof.py` — Main pipeline: computes teacher out-of-fold (OOF) predictions with a 5-fold RF300 protocol and drives `oof_worker.py` over 5 outer folds to produce the ensemble OOF, combined into `oof.npz`.
 - `oof_worker.py` — Worker for a single outer fold, using the leakage-free split prepared by `run_oof.py`.
-- `add_baselines.py` — Adds flat baselines (RF / SVM / MLP / XGBoost / LightGBM) OOF AUC for comparison.
-- `view_combos.py` — Enumerates all 2⁴−1 = 15 view combinations, reporting AUC and double-subthreshold recall per combination.
+- `add_baselines.py` — Adds flat baselines (RF / SVM / MLP / XGBoost / LightGBM) OOF AUC for comparison; the manuscript reports the scikit-learn boosting variants produced by `rerun_tables.py`.
+- `view_combos.py` — Enumerates all 2⁴−1 = 15 view combinations, reporting AUC and the overlap with the model-identified screen-negative subgroup per combination.
 - `c1_minimal.py` — Minimal implementation of the label-ambiguity-aware multi-view screening framework.
 - `c1_ext.py` — Extended analysis including high-feasibility item variants.
-- `threshold_sweep.py` — Sensitivity sweep of the double-subthreshold top-decile threshold.
+- `threshold_sweep.py` — Sensitivity sweep of the top-decile flagging threshold used to define the model-identified subgroup.
 
 #### Strictly nested protocol (revision round)
 
@@ -71,11 +71,11 @@ analysis/
 - `shortform_design.py` — Design trade-offs: LAA-SF20 (greedy) vs balanced vs full SAS.
 - `shortform_nested.py` — Nested CV to lock optimistic bias and confirm the full-set ceiling.
 - `shortform_final.py` — Final LAA-SF20: nested-CV forward-greedy short form (20 items).
-- `efficiency_curve.py` — Deployment efficiency–performance trade-off curve (top-N items AUC).
+- `efficiency_curve.py` — Item-count versus nested-CV AUC curve (exploratory; no deployable short instrument is claimed).
 
 ### `analysis/interpretability/` — SHAP interpretability
 
-- `shap_cases.py` — Case-level SHAP explanation for real double-subthreshold individuals.
+- `shap_cases.py` — Case-level Shapley explanation for model-identified screen-negative students.
 - `shap_rerun.py` — Permutation-sampling Shapley values for the **final stacked ensemble** (random forest + linear regression base learners, unregularized linear-regression meta-learner), aggregated to the view level by summing item-level values within each view.
 
 ---
@@ -85,12 +85,12 @@ analysis/
 **Model comparison and baselines**
 - `baseline_ml.csv` — OOF AUC of flat ML baselines (RF / SVM / MLP / XGB / LightGBM).
 - `baseline_compare.csv` — This framework vs literature ML baselines.
-- `view_combos.csv` / `view_combos.json` — All 15 view-combination AUCs + double-subthreshold recall (machine-readable version included).
+- `view_combos.csv` / `view_combos.json` — All 15 view-combination AUCs + overlap with the model-identified subgroup.
 
 **Calibration and decision value**
 - `dca.csv` — Decision curve analysis net benefit.
 - `reliability_hard.csv` / `reliability_soft.csv` — Calibration curves under hard / soft labels.
-- `efficiency_curve.csv` / `efficiency_curve.json` — Deployment efficiency–performance trade-off.
+- `efficiency_curve.csv` / `efficiency_curve.json` — Item-count versus nested-CV AUC curve (exploratory).
 
 **Robustness outputs**
 - `gender_robustness.json` — Gender-stratified AUC / recall.
@@ -106,13 +106,18 @@ analysis/
 
 **Interpretability and diagnostics**
 - `shap_view.csv` / `shap_item.csv` — View-level / item-level SHAP attributions.
-- `shap_cases.json` — Case-level SHAP for double-subthreshold individuals.
+- `shap_cases.json` — Case-level Shapley values for model-identified screen-negative students.
 - `sas_defense.json` — Numbers behind the "why ensemble" analysis.
 - `uncertainty_routing.json` — Grey-zone / uncertainty routing statistics.
 - `partial_#1_significance.json` — Significance test of Proposition 1 (cross-view consensus denoising).
 
+**Strictly nested protocol outputs (`analysis/out/rerun/`)**
+- `main_nested.json` — Per-fold outer test indices, development/calibration split sizes and every comparator metric. This is the file that documents which students each modelling step could access.
+- `tables.json`, `subgroup_rev2.json`, `disagreement_rev2.json`, `external_*.json`, `verify_delta.json` — Rebuilt tables, subgroup robustness, disagreement routing, external replication and paired-bootstrap verification.
+- `shap_rev2.json`, `shap_view.csv`, `shap_item.csv`, `fig8_cases_rev2.json` — Shapley attributions for the final stacked ensemble.
+
 **Overview**
-- `summary.json` — Master table of core numbers (AUC, calibration / Brier, recall, etc.).
+- `summary.json` — Master table of core numbers (AUC, calibration / Brier, overlap counts, etc.).
 
 ---
 
