@@ -12,7 +12,7 @@ It contains the analysis scripts and numerical results used to produce the figur
 analysis/
 ├── modeling/         Core ensemble modeling and integrated prediction
 ├── audit/            Scale scoring checks, audits, and reference verification
-├── robustness/       Robustness, subgroup, and external validation
+├── robustness/       Robustness, subgroup, and cross-instrument replication
 ├── shortform/        Short-form scale (LAA-SF20) design
 ├── interpretability/ SHAP interpretability
 └── out/              Result tables (all numbers reported in the paper)
@@ -55,13 +55,13 @@ analysis/
 - `find_five_audit.py` — Locates and characterises the five records that differ between the exported file and the earlier published wave from the same sampling frame.
 - `youden_point.py` — Youden-optimal operating point with its sensitivity and specificity.
 
-### `analysis/robustness/` — robustness, subgroups, and external validation
+### `analysis/robustness/` — robustness, subgroups, and cross-instrument replication
 
 - `gender_robustness.py` — Gender-stratified robustness check.
 - `subgroup_robustness.py` — Robustness across external subgroups (residence, academic performance, etc.).
 - `seed_robustness.py` — Random-seed robustness / R² closure experiment.
 - `label_robustness.py` — Label robustness sensitivity analysis.
-- `external_validation.py` — Cross-instrument external validation on the open Xinxiang Medical University cohort (n≈24,292).
+- `external_validation.py` — Cross-instrument conceptual replication on the open Xinxiang Medical University cohort (n≈24,292); outputs are not presented as external validation.
 - `disagreement_rule_rev2.py` — Base-learner disagreement routing rule recomputed under the nested protocol; the disagreement is |p_random forest − p_linear regression| on the 91 items.
 - `subgroup_robustness_rev2.py` — Per-stratum nested AUC and flag rates (sex, residence, age band, academic performance, ethnicity).
 
@@ -93,11 +93,11 @@ analysis/
 - `efficiency_curve.csv` / `efficiency_curve.json` — Item-count versus nested-CV AUC curve (exploratory).
 
 **Robustness outputs**
-- `gender_robustness.json` — Gender-stratified AUC / recall.
+- `gender_robustness.json` — Gender-stratified AUC / overlap counts.
 - `subgroup_robustness.json` — Subgroup (rural/urban, academic, etc.) robustness.
 - `seed_robustness.json` / `seed_robustness_partial.json` — Seed robustness R² closure.
 - `label_robustness.json` — Label robustness sensitivity.
-- `subthreshold_sensitivity.csv` — Double-subthreshold top-decile sensitivity.
+- `subthreshold_sensitivity.csv` — Top-decile flagging sensitivity of the model-identified subgroup.
 
 **Short form (LAA-SF20)**
 - `shortform_final_summary.json` — Final LAA-SF20 20-item configuration.
@@ -109,7 +109,7 @@ analysis/
 - `shap_cases.json` — Case-level Shapley values for model-identified screen-negative students.
 - `sas_defense.json` — Numbers behind the "why ensemble" analysis.
 - `uncertainty_routing.json` — Grey-zone / uncertainty routing statistics.
-- `partial_#1_significance.json` — Significance test of Proposition 1 (cross-view consensus denoising).
+- `partial_#1_significance.json` — Test of Proposition 1 (multi-view pooling reduces supervision noise).
 
 **Strictly nested protocol outputs (`analysis/out/rerun/`)**
 - `main_nested.json` — Per-fold outer test indices, development/calibration split sizes and every comparator metric. This is the file that documents which students each modelling step could access.
