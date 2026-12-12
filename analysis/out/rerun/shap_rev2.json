@@ -1,0 +1,519 @@
+{
+  "timestamp": "2026-12-12T21:58:32",
+  "purpose": "SHAP recomputed for the FINAL stacked ensemble (replaces the 2026-07-22 XGBoost-proxy values); R2-7 / R3 consistency.",
+  "method": {
+    "estimator_explained": "final StackingRegressor (RF + linear regression base learners -> unregularized linear regression meta-learner), refitted on the full cohort",
+    "algorithm": "permutation-sampling Shapley values (Lundberg & Lee 2017), median-imputation reference distribution",
+    "n_permutations": 40,
+    "value_scale": "continuous risk score produced by the stacked ensemble, clipped to [0,1]",
+    "view_aggregation": "item-level Shapley values summed within each view, then mean absolute value across observations",
+    "seed": 42
+  },
+  "n": 1498,
+  "views": {
+    "CDRISC": {
+      "mean_abs_shap_summed": 0.05490157182967533,
+      "mean_abs_shap_per_item": 0.0021960628731870135,
+      "n_items": 25,
+      "share_of_total_pct": 12.1
+    },
+    "APNI": {
+      "mean_abs_shap_summed": 0.048325460491254475,
+      "mean_abs_shap_per_item": 0.0021966118405115677,
+      "n_items": 22,
+      "share_of_total_pct": 10.7
+    },
+    "EPQ": {
+      "mean_abs_shap_summed": 0.04746462511225176,
+      "mean_abs_shap_per_item": 0.0019776927130104897,
+      "n_items": 24,
+      "share_of_total_pct": 10.5
+    },
+    "SAS": {
+      "mean_abs_shap_summed": 0.30123798506221205,
+      "mean_abs_shap_per_item": 0.015061899253110602,
+      "n_items": 20,
+      "share_of_total_pct": 66.7
+    }
+  },
+  "view_order": [
+    "SAS",
+    "CDRISC",
+    "APNI",
+    "EPQ"
+  ],
+  "item_top": [
+    {
+      "item": "SAS14",
+      "mean_abs_shapley": 0.06104084559099825,
+      "view": "SAS"
+    },
+    {
+      "item": "SAS19",
+      "mean_abs_shapley": 0.060693698348223246,
+      "view": "SAS"
+    },
+    {
+      "item": "SAS4",
+      "mean_abs_shapley": 0.035664734273815314,
+      "view": "SAS"
+    },
+    {
+      "item": "SAS12",
+      "mean_abs_shapley": 0.026014886877462635,
+      "view": "SAS"
+    },
+    {
+      "item": "SAS9",
+      "mean_abs_shapley": 0.023365070567859258,
+      "view": "SAS"
+    },
+    {
+      "item": "SAS6",
+      "mean_abs_shapley": 0.011867509114301648,
+      "view": "SAS"
+    },
+    {
+      "item": "SAS7",
+      "mean_abs_shapley": 0.011267988247226711,
+      "view": "SAS"
+    },
+    {
+      "item": "SAS5",
+      "mean_abs_shapley": 0.011215099762946355,
+      "view": "SAS"
+    },
+    {
+      "item": "APNI9",
+      "mean_abs_shapley": 0.010398029550411499,
+      "view": "APNI"
+    },
+    {
+      "item": "SAS13",
+      "mean_abs_shapley": 0.009323266313619884,
+      "view": "SAS"
+    },
+    {
+      "item": "EPQ17",
+      "mean_abs_shapley": 0.00895579247712523,
+      "view": "EPQ"
+    },
+    {
+      "item": "SAS2",
+      "mean_abs_shapley": 0.00831616512481431,
+      "view": "SAS"
+    },
+    {
+      "item": "SAS11",
+      "mean_abs_shapley": 0.008227029944306508,
+      "view": "SAS"
+    },
+    {
+      "item": "CDRISC24",
+      "mean_abs_shapley": 0.00815654646045326,
+      "view": "CDRISC"
+    },
+    {
+      "item": "EPQ24",
+      "mean_abs_shapley": 0.008035992626631506,
+      "view": "EPQ"
+    },
+    {
+      "item": "SAS8",
+      "mean_abs_shapley": 0.007829900835716493,
+      "view": "SAS"
+    },
+    {
+      "item": "SAS15",
+      "mean_abs_shapley": 0.007609610787088133,
+      "view": "SAS"
+    },
+    {
+      "item": "APNI7",
+      "mean_abs_shapley": 0.006246750175815484,
+      "view": "APNI"
+    },
+    {
+      "item": "SAS3",
+      "mean_abs_shapley": 0.005294274112683063,
+      "view": "SAS"
+    },
+    {
+      "item": "APNI5",
+      "mean_abs_shapley": 0.005233011782608714,
+      "view": "APNI"
+    },
+    {
+      "item": "APNI22",
+      "mean_abs_shapley": 0.004031605860144671,
+      "view": "APNI"
+    },
+    {
+      "item": "CDRISC6",
+      "mean_abs_shapley": 0.003937249425235867,
+      "view": "CDRISC"
+    },
+    {
+      "item": "CDRISC5",
+      "mean_abs_shapley": 0.003913449752731074,
+      "view": "CDRISC"
+    },
+    {
+      "item": "CDRISC10",
+      "mean_abs_shapley": 0.0038928890204073113,
+      "view": "CDRISC"
+    },
+    {
+      "item": "SAS17",
+      "mean_abs_shapley": 0.0038578664203428917,
+      "view": "SAS"
+    },
+    {
+      "item": "CDRISC2",
+      "mean_abs_shapley": 0.003558807971351492,
+      "view": "CDRISC"
+    },
+    {
+      "item": "EPQ16",
+      "mean_abs_shapley": 0.003457298351406423,
+      "view": "EPQ"
+    },
+    {
+      "item": "SAS20",
+      "mean_abs_shapley": 0.0032825268894785516,
+      "view": "SAS"
+    },
+    {
+      "item": "CDRISC17",
+      "mean_abs_shapley": 0.0031827995544574054,
+      "view": "CDRISC"
+    },
+    {
+      "item": "CDRISC8",
+      "mean_abs_shapley": 0.003133840757427719,
+      "view": "CDRISC"
+    },
+    {
+      "item": "APNI20",
+      "mean_abs_shapley": 0.0029920761044596386,
+      "view": "APNI"
+    },
+    {
+      "item": "EPQ12",
+      "mean_abs_shapley": 0.0029636579007161594,
+      "view": "EPQ"
+    },
+    {
+      "item": "EPQ4",
+      "mean_abs_shapley": 0.0029267550185325007,
+      "view": "EPQ"
+    },
+    {
+      "item": "EPQ23",
+      "mean_abs_shapley": 0.0029053918142307174,
+      "view": "EPQ"
+    },
+    {
+      "item": "CDRISC16",
+      "mean_abs_shapley": 0.0025196265772623586,
+      "view": "CDRISC"
+    },
+    {
+      "item": "APNI15",
+      "mean_abs_shapley": 0.0023090026298214893,
+      "view": "APNI"
+    },
+    {
+      "item": "CDRISC20",
+      "mean_abs_shapley": 0.002296535372714197,
+      "view": "CDRISC"
+    },
+    {
+      "item": "CDRISC12",
+      "mean_abs_shapley": 0.0022961397600378495,
+      "view": "CDRISC"
+    },
+    {
+      "item": "CDRISC23",
+      "mean_abs_shapley": 0.0022607988524718423,
+      "view": "CDRISC"
+    },
+    {
+      "item": "APNI13",
+      "mean_abs_shapley": 0.0021529675489196714,
+      "view": "APNI"
+    },
+    {
+      "item": "SAS1",
+      "mean_abs_shapley": 0.0020297620144696287,
+      "view": "SAS"
+    },
+    {
+      "item": "EPQ1",
+      "mean_abs_shapley": 0.0020099375182901997,
+      "view": "EPQ"
+    },
+    {
+      "item": "CDRISC19",
+      "mean_abs_shapley": 0.0020011044571914597,
+      "view": "CDRISC"
+    },
+    {
+      "item": "EPQ7",
+      "mean_abs_shapley": 0.0020003591197540684,
+      "view": "EPQ"
+    },
+    {
+      "item": "APNI1",
+      "mean_abs_shapley": 0.0019471375014717385,
+      "view": "APNI"
+    },
+    {
+      "item": "APNI18",
+      "mean_abs_shapley": 0.0017911246632233832,
+      "view": "APNI"
+    },
+    {
+      "item": "SAS16",
+      "mean_abs_shapley": 0.0017391153556075636,
+      "view": "SAS"
+    },
+    {
+      "item": "EPQ3",
+      "mean_abs_shapley": 0.001700361373379061,
+      "view": "EPQ"
+    },
+    {
+      "item": "CDRISC15",
+      "mean_abs_shapley": 0.0015607944826092916,
+      "view": "CDRISC"
+    },
+    {
+      "item": "APNI6",
+      "mean_abs_shapley": 0.0015073612395782295,
+      "view": "APNI"
+    },
+    {
+      "item": "EPQ21",
+      "mean_abs_shapley": 0.0014850532068698295,
+      "view": "EPQ"
+    },
+    {
+      "item": "CDRISC14",
+      "mean_abs_shapley": 0.0014600587736382559,
+      "view": "CDRISC"
+    },
+    {
+      "item": "CDRISC3",
+      "mean_abs_shapley": 0.001452440935570276,
+      "view": "CDRISC"
+    },
+    {
+      "item": "EPQ6",
+      "mean_abs_shapley": 0.0014378707434689218,
+      "view": "EPQ"
+    },
+    {
+      "item": "APNI21",
+      "mean_abs_shapley": 0.001424152298175778,
+      "view": "APNI"
+    },
+    {
+      "item": "CDRISC13",
+      "mean_abs_shapley": 0.0013788171193390162,
+      "view": "CDRISC"
+    },
+    {
+      "item": "SAS18",
+      "mean_abs_shapley": 0.0013783114561072478,
+      "view": "SAS"
+    },
+    {
+      "item": "APNI4",
+      "mean_abs_shapley": 0.0013419689289257252,
+      "view": "APNI"
+    },
+    {
+      "item": "CDRISC9",
+      "mean_abs_shapley": 0.0012933448293469625,
+      "view": "CDRISC"
+    },
+    {
+      "item": "EPQ19",
+      "mean_abs_shapley": 0.0012645600883867188,
+      "view": "EPQ"
+    },
+    {
+      "item": "CDRISC4",
+      "mean_abs_shapley": 0.0012570850551247086,
+      "view": "CDRISC"
+    },
+    {
+      "item": "EPQ15",
+      "mean_abs_shapley": 0.001250336979555676,
+      "view": "EPQ"
+    },
+    {
+      "item": "APNI11",
+      "mean_abs_shapley": 0.0012211725015585742,
+      "view": "APNI"
+    },
+    {
+      "item": "SAS10",
+      "mean_abs_shapley": 0.0012203230251443232,
+      "view": "SAS"
+    },
+    {
+      "item": "EPQ18",
+      "mean_abs_shapley": 0.0011541437225782655,
+      "view": "EPQ"
+    },
+    {
+      "item": "CDRISC11",
+      "mean_abs_shapley": 0.0010545899086718948,
+      "view": "CDRISC"
+    },
+    {
+      "item": "APNI3",
+      "mean_abs_shapley": 0.0010088783196906825,
+      "view": "APNI"
+    },
+    {
+      "item": "APNI17",
+      "mean_abs_shapley": 0.0010066823368828164,
+      "view": "APNI"
+    },
+    {
+      "item": "CDRISC7",
+      "mean_abs_shapley": 0.0009424090081436234,
+      "view": "CDRISC"
+    },
+    {
+      "item": "CDRISC22",
+      "mean_abs_shapley": 0.0008928008166182677,
+      "view": "CDRISC"
+    },
+    {
+      "item": "CDRISC18",
+      "mean_abs_shapley": 0.0008791823168650403,
+      "view": "CDRISC"
+    },
+    {
+      "item": "EPQ10",
+      "mean_abs_shapley": 0.0008320668186322624,
+      "view": "EPQ"
+    },
+    {
+      "item": "EPQ20",
+      "mean_abs_shapley": 0.0007972040382819329,
+      "view": "EPQ"
+    },
+    {
+      "item": "EPQ2",
+      "mean_abs_shapley": 0.0007882279671296184,
+      "view": "EPQ"
+    },
+    {
+      "item": "EPQ9",
+      "mean_abs_shapley": 0.0007822717780204177,
+      "view": "EPQ"
+    },
+    {
+      "item": "APNI14",
+      "mean_abs_shapley": 0.0007225260585692398,
+      "view": "APNI"
+    },
+    {
+      "item": "APNI8",
+      "mean_abs_shapley": 0.0007176697581785195,
+      "view": "APNI"
+    },
+    {
+      "item": "CDRISC1",
+      "mean_abs_shapley": 0.0007076680461279465,
+      "view": "CDRISC"
+    },
+    {
+      "item": "EPQ11",
+      "mean_abs_shapley": 0.0006889181993333918,
+      "view": "EPQ"
+    },
+    {
+      "item": "EPQ8",
+      "mean_abs_shapley": 0.0006591911305346861,
+      "view": "EPQ"
+    },
+    {
+      "item": "APNI2",
+      "mean_abs_shapley": 0.0005928821083363307,
+      "view": "APNI"
+    },
+    {
+      "item": "EPQ22",
+      "mean_abs_shapley": 0.0005554777168717447,
+      "view": "EPQ"
+    },
+    {
+      "item": "APNI16",
+      "mean_abs_shapley": 0.0005358661840940266,
+      "view": "APNI"
+    },
+    {
+      "item": "CDRISC25",
+      "mean_abs_shapley": 0.0004663926862035258,
+      "view": "CDRISC"
+    },
+    {
+      "item": "APNI12",
+      "mean_abs_shapley": 0.00044783643898644486,
+      "view": "APNI"
+    },
+    {
+      "item": "CDRISC21",
+      "mean_abs_shapley": 0.00040619988967468705,
+      "view": "CDRISC"
+    },
+    {
+      "item": "APNI19",
+      "mean_abs_shapley": 0.00036433607527840616,
+      "view": "APNI"
+    },
+    {
+      "item": "APNI10",
+      "mean_abs_shapley": 0.0003324224261234185,
+      "view": "APNI"
+    },
+    {
+      "item": "EPQ13",
+      "mean_abs_shapley": 0.00033236744354630225,
+      "view": "EPQ"
+    },
+    {
+      "item": "EPQ14",
+      "mean_abs_shapley": 0.0002830076358100702,
+      "view": "EPQ"
+    },
+    {
+      "item": "EPQ5",
+      "mean_abs_shapley": 0.0001983814431660617,
+      "view": "EPQ"
+    }
+  ],
+  "flagged": {
+    "n": 84,
+    "threshold_oof_soft": 0.3950528556057282,
+    "dominant_view_counts": {
+      "CDRISC": 2,
+      "APNI": 0,
+      "EPQ": 1,
+      "SAS": 81
+    },
+    "dominant_view_pct": {
+      "CDRISC": 2.4,
+      "APNI": 0.0,
+      "EPQ": 1.2,
+      "SAS": 96.4
+    }
+  },
+  "cases": []
+}

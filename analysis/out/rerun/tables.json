@@ -1,0 +1,289 @@
+{
+  "protocol": "Strict nested 5-fold (seed 42): scaler and every fit confined to outer training folds. NOT directly comparable with the original Table 1 (which used full-sample scaling / precomputed teacher OOF).",
+  "n": 1498,
+  "n_depressive": 588,
+  "n_double_negative": 838,
+  "reference_set": {
+    "n": 84,
+    "definition": "SDSbz<53 & SASbz<50 & top-decile STRICT-NESTED soft-label risk",
+    "mean_sdsbz": 47.01,
+    "mean_sdsbz_other_neg": 40.04
+  },
+  "ensemble_auc": {
+    "soft": 0.9293,
+    "hard": 0.929
+  },
+  "ensemble_brier": {
+    "soft": 0.1104,
+    "hard": 0.1044
+  },
+  "flat_baselines": {
+    "LR": {
+      "auc": 0.9267,
+      "brier": 0.1088
+    },
+    "RF": {
+      "auc": 0.932,
+      "brier": 0.1058
+    },
+    "SVM_RBF": {
+      "auc": 0.9317,
+      "brier": 0.1019
+    },
+    "MLP": {
+      "auc": 0.9154,
+      "brier": 0.1343
+    },
+    "GB_sklearn": {
+      "auc": 0.9331,
+      "brier": 0.1
+    },
+    "HGB_sklearn": {
+      "auc": 0.9242,
+      "brier": 0.1132
+    }
+  },
+  "single_views": {
+    "CDRISC": 0.7629,
+    "APNI": 0.8064,
+    "EPQ": 0.814,
+    "SAS": 0.9221
+  },
+  "view_combinations": {
+    "CDRISC": {
+      "auc": 0.7629,
+      "recover_ref84": 24,
+      "recover_frac": 0.286
+    },
+    "APNI": {
+      "auc": 0.8064,
+      "recover_ref84": 27,
+      "recover_frac": 0.321
+    },
+    "EPQ": {
+      "auc": 0.814,
+      "recover_ref84": 20,
+      "recover_frac": 0.238
+    },
+    "SAS": {
+      "auc": 0.9221,
+      "recover_ref84": 46,
+      "recover_frac": 0.548
+    },
+    "CDRISC+APNI": {
+      "auc": 0.8162,
+      "recover_ref84": 27,
+      "recover_frac": 0.321
+    },
+    "CDRISC+EPQ": {
+      "auc": 0.837,
+      "recover_ref84": 23,
+      "recover_frac": 0.274
+    },
+    "CDRISC+SAS": {
+      "auc": 0.9267,
+      "recover_ref84": 43,
+      "recover_frac": 0.512
+    },
+    "APNI+EPQ": {
+      "auc": 0.8459,
+      "recover_ref84": 27,
+      "recover_frac": 0.321
+    },
+    "APNI+SAS": {
+      "auc": 0.9252,
+      "recover_ref84": 50,
+      "recover_frac": 0.595
+    },
+    "EPQ+SAS": {
+      "auc": 0.9273,
+      "recover_ref84": 43,
+      "recover_frac": 0.512
+    },
+    "CDRISC+APNI+EPQ": {
+      "auc": 0.8496,
+      "recover_ref84": 25,
+      "recover_frac": 0.298
+    },
+    "CDRISC+APNI+SAS": {
+      "auc": 0.9248,
+      "recover_ref84": 47,
+      "recover_frac": 0.56
+    },
+    "CDRISC+EPQ+SAS": {
+      "auc": 0.9303,
+      "recover_ref84": 43,
+      "recover_frac": 0.512
+    },
+    "APNI+EPQ+SAS": {
+      "auc": 0.9263,
+      "recover_ref84": 44,
+      "recover_frac": 0.524
+    },
+    "CDRISC+APNI+EPQ+SAS": {
+      "auc": 0.9267,
+      "recover_ref84": 46,
+      "recover_frac": 0.548
+    }
+  },
+  "dca": {
+    "thresholds": [
+      0.01,
+      0.02,
+      0.03,
+      0.04,
+      0.05,
+      0.06,
+      0.07,
+      0.08,
+      0.09,
+      0.1,
+      0.11,
+      0.12,
+      0.13,
+      0.14,
+      0.15,
+      0.16,
+      0.17,
+      0.18,
+      0.19,
+      0.2,
+      0.21,
+      0.22,
+      0.23,
+      0.24,
+      0.25,
+      0.26,
+      0.27,
+      0.28,
+      0.29,
+      0.3,
+      0.31,
+      0.32,
+      0.33,
+      0.34,
+      0.35,
+      0.36,
+      0.37,
+      0.38,
+      0.39,
+      0.4,
+      0.41,
+      0.42,
+      0.43,
+      0.44,
+      0.45,
+      0.46,
+      0.47,
+      0.48,
+      0.49,
+      0.5
+    ],
+    "net_benefit_soft": [
+      0.3862,
+      0.3807,
+      0.3755,
+      0.3705,
+      0.3658,
+      0.3611,
+      0.357,
+      0.353,
+      0.3489,
+      0.3448,
+      0.3418,
+      0.3388,
+      0.3368,
+      0.3334,
+      0.3295,
+      0.3269,
+      0.3239,
+      0.3191,
+      0.319,
+      0.3171,
+      0.3146,
+      0.3117,
+      0.3074,
+      0.3056,
+      0.304,
+      0.3034,
+      0.3022,
+      0.3,
+      0.2993,
+      0.2957,
+      0.2944,
+      0.2921,
+      0.2931,
+      0.2898,
+      0.2855,
+      0.2827,
+      0.2778,
+      0.2744,
+      0.2706,
+      0.269,
+      0.2684,
+      0.2688,
+      0.2657,
+      0.2605,
+      0.2568,
+      0.254,
+      0.249,
+      0.2492,
+      0.245,
+      0.2423
+    ],
+    "net_benefit_treat_all": [
+      0.3864,
+      0.3801,
+      0.3737,
+      0.3672,
+      0.3606,
+      0.3537,
+      0.3468,
+      0.3397,
+      0.3324,
+      0.325,
+      0.3174,
+      0.3097,
+      0.3018,
+      0.2936,
+      0.2853,
+      0.2768,
+      0.2681,
+      0.2592,
+      0.25,
+      0.2407,
+      0.231,
+      0.2212,
+      0.2111,
+      0.2007,
+      0.19,
+      0.1791,
+      0.1678,
+      0.1563,
+      0.1444,
+      0.1322,
+      0.1196,
+      0.1067,
+      0.0933,
+      0.0796,
+      0.0654,
+      0.0508,
+      0.0358,
+      0.0202,
+      0.0041,
+      -0.0125,
+      -0.0296,
+      -0.0474,
+      -0.0657,
+      -0.0848,
+      -0.1045,
+      -0.125,
+      -0.1462,
+      -0.1682,
+      -0.1911,
+      -0.215
+    ],
+    "caveat": "Whole-cohort DCA cannot establish referral benefit in the double-negative subgroup, where every reference outcome is negative."
+  },
+  "short_form": "NOT recomputed. Proposal: withdraw from main text (R1-4, R3-6); retain as exploratory in Additional file 1 without the 0.932 vs 0.927 claim."
+}

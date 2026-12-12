@@ -1,0 +1,14 @@
+{
+  "metrics": {
+    "A_including_phq_item_times": {
+      "auc": 0.9528,
+      "brier": 0.0301
+    },
+    "B_excluding_phq_item_times": {
+      "auc": 0.9515,
+      "brier": 0.03
+    }
+  },
+  "delta_A_minus_B": 0.0013,
+  "note": "Strictly nested, 300 trees. OOF predictions saved for redrawing Figure S1-S4 with the revised protocol."
+}

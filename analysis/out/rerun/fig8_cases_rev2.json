@@ -1,0 +1,31 @@
+{
+  "cases": [
+    {
+      "label": "(a) anxiety-dominant (typical)",
+      "row_index": 123,
+      "SDSbz": 52.5,
+      "SASbz": 43.75,
+      "risk": 0.4694387618183827
+    },
+    {
+      "label": "(b) resilience-dominant",
+      "row_index": 886,
+      "SDSbz": 42.5,
+      "SASbz": 38.75,
+      "risk": 0.4340064563477063
+    },
+    {
+      "label": "(c) neuroticism-dominant",
+      "row_index": 1398,
+      "SDSbz": 48.75,
+      "SASbz": 35.0,
+      "risk": 0.41406994672166764
+    }
+  ],
+  "dominant_counts": {
+    "CDRISC": 2,
+    "APNI": 0,
+    "EPQ": 1,
+    "SAS": 81
+  }
+}

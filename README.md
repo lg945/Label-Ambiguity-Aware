@@ -1,6 +1,6 @@
 # Repository for the analysis code
 
-This repository accompanies the paper *A Label-Ambiguity-Aware Multi-View Ensemble Framework for Subthreshold Depression Screening in College Students*, submitted to *Computer Methods and Programs in Biomedicine* (CMPB).
+This repository accompanies the paper *A Label-Ambiguity-Aware Multi-View Ensemble Framework for Subthreshold Depression Screening in College Students*.
 
 It contains the analysis scripts and numerical results used to produce the figures and tables in the paper. Raw data and manuscript files are not included.
 
@@ -32,6 +32,13 @@ analysis/
 - `c1_ext.py` — Extended analysis including high-feasibility item variants.
 - `threshold_sweep.py` — Sensitivity sweep of the double-subthreshold top-decile threshold.
 
+#### Strictly nested protocol (revision round)
+
+- `rerun_nested.py` — Strictly nested five-fold protocol. The hard-label, soft-label and continuous-SDS comparators share the *identical* learner, folds and 91 predictors; only the target differs. Feature scaling, teacher out-of-fold generation, stack fitting, isotonic calibration and threshold selection are all confined to the outer training fold. Per-fold outer test indices are written to `analysis/out/rerun/main_nested.json` under `visibility`, so the data each step could access is auditable.
+- `rerun_tables.py` — Rebuilds the model-comparison, calibration and ablation tables from the nested outputs.
+- `rerun_external_oof.py` / `rerun_external_final.py` — Cross-instrument replication on the open Xinxiang Medical University cohort, including the PHQ-9 response-time leakage check and held-out calibration.
+- `verify_delta.py` — Paired-bootstrap verification of the soft-minus-hard AUC difference.
+
 ### `analysis/audit/` — scale scoring checks, audits, and reference verification
 
 - `sas_defense.py` — Empirical analysis addressing why an ensemble is used when SAS alone is strong.
@@ -44,6 +51,9 @@ analysis/
 - `verify_refs_crossref.py` — Verifies reference entries via Crossref.
 - `dump_codebook.py` — Exports the dataset item codebook.
 - `read_excel_codebook.py` — Reads the Excel codebook.
+- `cronbach_alpha.py` — Internal consistency (Cronbach's α) of the five instruments in the present sample.
+- `find_five_audit.py` — Locates and characterises the five records that differ between the exported file and the earlier published wave from the same sampling frame.
+- `youden_point.py` — Youden-optimal operating point with its sensitivity and specificity.
 
 ### `analysis/robustness/` — robustness, subgroups, and external validation
 
@@ -52,6 +62,8 @@ analysis/
 - `seed_robustness.py` — Random-seed robustness / R² closure experiment.
 - `label_robustness.py` — Label robustness sensitivity analysis.
 - `external_validation.py` — Cross-instrument external validation on the open Xinxiang Medical University cohort (n≈24,292).
+- `disagreement_rule_rev2.py` — Base-learner disagreement routing rule recomputed under the nested protocol; the disagreement is |p_random forest − p_linear regression| on the 91 items.
+- `subgroup_robustness_rev2.py` — Per-stratum nested AUC and flag rates (sex, residence, age band, academic performance, ethnicity).
 
 ### `analysis/shortform/` — short-form scale (LAA-SF20) design
 
@@ -64,10 +76,11 @@ analysis/
 ### `analysis/interpretability/` — SHAP interpretability
 
 - `shap_cases.py` — Case-level SHAP explanation for real double-subthreshold individuals.
+- `shap_rerun.py` — Permutation-sampling Shapley values for the **final stacked ensemble** (random forest + linear regression base learners, unregularized linear-regression meta-learner), aggregated to the view level by summing item-level values within each view.
 
 ---
 
-## Result tables (`analysis/out/`, 25 files)
+## Result tables (`analysis/out/`)
 
 **Model comparison and baselines**
 - `baseline_ml.csv` — OOF AUC of flat ML baselines (RF / SVM / MLP / XGB / LightGBM).
@@ -116,7 +129,18 @@ python analysis/shortform/shortform_final.py
 
 # 3) Cross-instrument external validation
 python analysis/robustness/external_validation.py
+
+# 4) Strictly nested protocol: per-fold indices and all comparator metrics
+python analysis/modeling/rerun_nested.py --part main
+python analysis/modeling/rerun_tables.py
+
+# 5) Shapley attributions for the final stacked ensemble
+python analysis/interpretability/shap_rerun.py 40
 ```
+
+Per-fold outer test indices and the size of each development/calibration split are
+written to `analysis/out/rerun/main_nested.json` (`visibility`). The nested protocol
+reproduces every discrimination, calibration and ablation value reported in the paper.
 
 All numbers reported in the paper are produced by these scripts and written to `analysis/out/`.
 

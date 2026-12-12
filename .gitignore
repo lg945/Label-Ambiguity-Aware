@@ -59,3 +59,14 @@ analysis/gen_blind_titlepage.py
 
 # ===== Local git review sandbox (审核用沙盒，不进仓库；内容=准备上传的文件集) =====
 git/
+
+# ===== BMC Public Health 投稿文件夹（投稿件，不进代码仓库） =====
+BMC_submission/
+
+# ===== BMC Psychiatry 投稿文件夹（投稿件、审稿内部文档，不进代码仓库） =====
+BPS_submission/
+CMPB_submission/
+
+# ===== 内部审核笔记（不进公开仓库） =====
+analysis/out/rerun/*.md*
+.tmp/

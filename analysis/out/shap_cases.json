@@ -1,141 +1,43 @@
 {
+  "method": "permutation-sampling Shapley values for the final stacked ensemble (M=40, 2026-12-12)",
   "n_flagged": 84,
-  "risk_threshold": 0.36798914949476136,
-  "dominant_distribution": {
-    "SAS": 32,
-    "CDRISC": 25,
-    "APNI": 18,
-    "EPQ": 9
+  "risk_threshold_oof_soft": 0.3950528556057282,
+  "dominant_view_counts": {
+    "CDRISC": 2,
+    "APNI": 0,
+    "EPQ": 1,
+    "SAS": 81
   },
+  "dominant_view_pct": {
+    "CDRISC": 2.4,
+    "APNI": 0.0,
+    "EPQ": 1.2,
+    "SAS": 96.4
+  },
+  "all_four_views_positive": 68,
+  "three_views_positive": 14,
+  "two_views_positive": 2,
   "cases": [
     {
-      "tag": "A",
-      "row_index": 565,
-      "dominant_view": "SAS",
-      "narrative": "Anxiety-item-driven latent risk",
-      "SDSbz": 40.0,
+      "label": "(a) anxiety-dominant (typical)",
+      "row_index": 123,
+      "SDSbz": 52.5,
       "SASbz": 43.75,
-      "model_risk": 0.5411974515981435,
-      "base_value": -0.500103771686554,
-      "view_net_shap": {
-        "CDRISC": -2.9443819522857666,
-        "APNI": -3.1409761905670166,
-        "EPQ": 0.16571056842803955,
-        "SAS": 3.2571816444396973
-      },
-      "top_items": [
-        {
-          "item": "SAS19",
-          "shap": 2.4201622009277344,
-          "view": "SAS"
-        },
-        {
-          "item": "APNI12",
-          "shap": -1.29025137424469,
-          "view": "APNI"
-        },
-        {
-          "item": "SAS9",
-          "shap": 1.1978580951690674,
-          "view": "SAS"
-        },
-        {
-          "item": "CDRISC5",
-          "shap": -0.8851251602172852,
-          "view": "CDRISC"
-        },
-        {
-          "item": "SAS5",
-          "shap": 0.8671697378158569,
-          "view": "SAS"
-        }
-      ]
+      "risk": 0.4694387618183827
     },
     {
-      "tag": "B",
-      "row_index": 306,
-      "dominant_view": "EPQ",
-      "narrative": "Personality-vulnerability (high neuroticism)",
-      "SDSbz": 46.25,
-      "SASbz": 45.0,
-      "model_risk": 0.5019818234265053,
-      "base_value": -0.500103771686554,
-      "view_net_shap": {
-        "CDRISC": 0.21304939687252045,
-        "APNI": -2.322383165359497,
-        "EPQ": 2.1400680541992188,
-        "SAS": -2.941063642501831
-      },
-      "top_items": [
-        {
-          "item": "SAS19",
-          "shap": 1.3308746814727783,
-          "view": "SAS"
-        },
-        {
-          "item": "SAS5",
-          "shap": -1.3153645992279053,
-          "view": "SAS"
-        },
-        {
-          "item": "SAS13",
-          "shap": 0.7852829694747925,
-          "view": "SAS"
-        },
-        {
-          "item": "EPQ24",
-          "shap": 0.7398200631141663,
-          "view": "EPQ"
-        },
-        {
-          "item": "SAS10",
-          "shap": -0.6309704184532166,
-          "view": "SAS"
-        }
-      ]
-    },
-    {
-      "tag": "C",
-      "row_index": 909,
-      "dominant_view": "CDRISC",
-      "narrative": "Low-resilience-driven risk",
-      "SDSbz": 47.5,
+      "label": "(b) resilience-dominant",
+      "row_index": 886,
+      "SDSbz": 42.5,
       "SASbz": 38.75,
-      "model_risk": 0.4146259200943332,
-      "base_value": -0.500103771686554,
-      "view_net_shap": {
-        "CDRISC": 3.038818359375,
-        "APNI": -1.5018117427825928,
-        "EPQ": -1.7165508270263672,
-        "SAS": -4.5588531494140625
-      },
-      "top_items": [
-        {
-          "item": "SAS19",
-          "shap": 1.5479015111923218,
-          "view": "SAS"
-        },
-        {
-          "item": "CDRISC17",
-          "shap": 1.438828706741333,
-          "view": "CDRISC"
-        },
-        {
-          "item": "SAS13",
-          "shap": -1.3159770965576172,
-          "view": "SAS"
-        },
-        {
-          "item": "CDRISC8",
-          "shap": 1.106270670890808,
-          "view": "CDRISC"
-        },
-        {
-          "item": "SAS5",
-          "shap": -0.7085031270980835,
-          "view": "SAS"
-        }
-      ]
+      "risk": 0.4340064563477063
+    },
+    {
+      "label": "(c) neuroticism-dominant",
+      "row_index": 1398,
+      "SDSbz": 48.75,
+      "SASbz": 35.0,
+      "risk": 0.41406994672166764
     }
   ]
 }

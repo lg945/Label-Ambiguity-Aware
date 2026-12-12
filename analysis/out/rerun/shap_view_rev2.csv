@@ -1,0 +1,5 @@
+view,mean_abs_shapley_summed,mean_abs_shapley_per_item,n_items,share_pct
+SAS,0.301238,0.015062,20,66.7
+CDRISC,0.054902,0.002196,25,12.1
+APNI,0.048325,0.002197,22,10.7
+EPQ,0.047465,0.001978,24,10.5

@@ -1,0 +1,26 @@
+{
+  "purpose": "Feature-leakage sensitivity check requested by R3-4. NOT a reproduction of the manuscript's AUC 0.966 (RF reduced to 150 trees for runtime); compare versions WITHIN this table only, never across cohorts.",
+  "naming_corrections": {
+    "PSS-10": "the released stress instrument has 14 items; relabel as 14-item PSS",
+    "mean reaction time": "questionnaire item response times, not a cognitive task battery",
+    "external validation": "cross-instrument conceptual replication of the workflow"
+  },
+  "phq_fields_used_as_inputs": "phq_time1..9 present ONLY in the first version; PHQ-9 item scores are never inputs; label is phq_score>=10",
+  "versions": {
+    "as_submitted_incl_phq_item_times": {
+      "auc": 0.9528355146324221,
+      "brier": 0.030108213277090127,
+      "n_views": 4
+    },
+    "exclude_phq_item_times": {
+      "auc": 0.9511952077918228,
+      "brier": 0.030036218034440936,
+      "n_views": 4
+    },
+    "no_response_time_view": {
+      "auc": 0.951206965137667,
+      "brier": 0.029938826847421947,
+      "n_views": 3
+    }
+  }
+}

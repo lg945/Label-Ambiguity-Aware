@@ -1,0 +1,11 @@
+{
+  "auc_A": 0.9528,
+  "auc_B": 0.9515,
+  "brier_A": 0.0301,
+  "brier_B": 0.03,
+  "n_double_negative": 19928,
+  "n_top_decile": 1992,
+  "phq_mean_decile1": 0.995,
+  "phq_mean_decile10": 4.745,
+  "note": "All values derived from strictly nested 300-tree OOF predictions; no value from the withdrawn 0.966 analysis is used."
+}

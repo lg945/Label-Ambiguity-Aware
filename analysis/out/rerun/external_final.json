@@ -1,0 +1,20 @@
+{
+  "purpose": "Strictly nested, 300-tree cross-instrument conceptual replication for the revised Additional file. The two versions differ ONLY in whether PHQ-9 item response times are included; folds, learner and tree count are identical, so the AUC difference is attributable to that field alone.",
+  "n": 24292,
+  "n_cases": 1316,
+  "label": "PHQ-9 >= 10",
+  "views": "GAD-7 (7 items), 14-item PSS (14 items), ISI (7 items), mean questionnaire item response times (4 or 3 columns)",
+  "naming": "The released stress instrument has 14 items (not PSS-10); the time variables are questionnaire item response times (not a cognitive task battery). This is conceptual replication of the workflow, not external validation of the internal model or of the short form; AUCs are not compared across cohorts.",
+  "versions": {
+    "A_including_phq_item_times": {
+      "auc": 0.9528,
+      "brier": 0.0301
+    },
+    "B_excluding_phq_item_times": {
+      "auc": 0.9515,
+      "brier": 0.03
+    }
+  },
+  "delta_A_minus_B": 0.0013,
+  "old_manuscript_claim": "0.966 (loose protocol, full-sample scaling / in-sample calibration) is withdrawn and NOT replaced by any cross-cohort comparison."
+}

@@ -1,0 +1,89 @@
+{
+  "old_protocol_reproduced": {
+    "auc_hard": 0.9349,
+    "auc_soft": 0.94078,
+    "delta": 0.00589,
+    "bootstrap_ci95": [
+      0.00052,
+      0.01168
+    ],
+    "corr_hard_soft": 0.9422,
+    "std_hard": 0.3698,
+    "std_soft": 0.309,
+    "frac_clipped_at_0_or_1": 0.0534,
+    "all_predictions_filled": false
+  },
+  "strict_multi_seed": {
+    "42": {
+      "auc_hard": 0.92898,
+      "auc_soft": 0.9293,
+      "delta": 0.00033,
+      "bootstrap_ci95": [
+        -0.0049,
+        0.00546
+      ],
+      "corr_hard_soft": 0.9647,
+      "std_hard": 0.3484,
+      "std_soft": 0.305,
+      "frac_clipped_at_0_or_1": 0.0487,
+      "all_predictions_filled": false
+    },
+    "0": {
+      "auc_hard": 0.9299,
+      "auc_soft": 0.92821,
+      "delta": -0.00169,
+      "bootstrap_ci95": [
+        -0.00717,
+        0.00351
+      ],
+      "corr_hard_soft": 0.9673,
+      "std_hard": 0.3493,
+      "std_soft": 0.3053,
+      "frac_clipped_at_0_or_1": 0.0507,
+      "all_predictions_filled": false
+    },
+    "1": {
+      "auc_hard": 0.92931,
+      "auc_soft": 0.93153,
+      "delta": 0.00222,
+      "bootstrap_ci95": [
+        -0.00269,
+        0.00688
+      ],
+      "corr_hard_soft": 0.9672,
+      "std_hard": 0.3495,
+      "std_soft": 0.3052,
+      "frac_clipped_at_0_or_1": 0.0461,
+      "all_predictions_filled": false
+    },
+    "2": {
+      "auc_hard": 0.93068,
+      "auc_soft": 0.93234,
+      "delta": 0.00166,
+      "bootstrap_ci95": [
+        -0.00363,
+        0.00702
+      ],
+      "corr_hard_soft": 0.9663,
+      "std_hard": 0.3507,
+      "std_soft": 0.3055,
+      "frac_clipped_at_0_or_1": 0.0521,
+      "all_predictions_filled": false
+    }
+  },
+  "alternative_learner": {
+    "auc_hard": 0.92666,
+    "auc_soft": 0.93393,
+    "delta": 0.00728,
+    "bootstrap_ci95": [
+      0.00077,
+      0.01418
+    ],
+    "corr_hard_soft": 0.9119,
+    "std_hard": 0.4018,
+    "std_soft": 0.2878,
+    "frac_clipped_at_0_or_1": 0.1001,
+    "all_predictions_filled": false
+  },
+  "verdict": "\u82e5 old_protocol_reproduced \u7684 AUC \u63a5\u8fd1\u65e7\u7a3f 0.941/0.935\uff0c\u8bf4\u660e\u65e7\u6570\u5b57\u53ef\u590d\u73b0\u3001\u5dee\u5f02\u6765\u81ea\u8bc4\u4f30\u534f\u8bae\u800c\u975e\u8ba1\u7b97\u9519\u8bef\uff1b\u6b64\u65f6\u82e5 strict_multi_seed \u7684 \u0394 \u5168\u90e8\u63a5\u8fd1 0 \u4e14\u533a\u95f4\u8de8 0\uff0c\u5219'\u8f6f\u6807\u7b7e\u5e26\u6765\u663e\u8457\u589e\u76ca'\u4e0d\u6210\u7acb\u3002"
+}
