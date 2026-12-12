@@ -46,27 +46,23 @@ __pycache__/
 # ===== Compiled artifact =====
 cj.jar
 
-# Cover letter 不入库（投稿件，按需本地保管）
+# Cover letters are not part of the code repository
 docs/cover_letter*
 
 # ===== Local manuscript markdown & doc-conversion pipeline (NOT part of the code repo) =====
-# 这些是本地 md→docx 转换与投稿件源文件，不是论文分析代码，不进仓库。
+# Local markdown sources and doc-conversion pipeline are not analysis code.
 paper/
 scripts/
 docs/
 STATUS.md
 analysis/gen_blind_titlepage.py
 
-# ===== Local git review sandbox (审核用沙盒，不进仓库；内容=准备上传的文件集) =====
+# ===== Local git review sandbox (not part of the code repository) =====
 git/
 
-# ===== BMC Public Health 投稿文件夹（投稿件，不进代码仓库） =====
-BMC_submission/
+# ===== Manuscript and submission folders (not part of the code repository) =====
+*_submission/
 
-# ===== BMC Psychiatry 投稿文件夹（投稿件、审稿内部文档，不进代码仓库） =====
-BPS_submission/
-CMPB_submission/
-
-# ===== 内部审核笔记（不进公开仓库） =====
+# ===== Internal review notes (not for public release) =====
 analysis/out/rerun/*.md*
 .tmp/

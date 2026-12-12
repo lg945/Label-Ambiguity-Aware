@@ -118,7 +118,7 @@ analysis/
 
 ## Reproduction
 
-Environment: Python 3.11+, with `pandas / numpy / scikit-learn / statsmodels / shap / matplotlib / openpyxl`.
+Environment: Python 3.11+, with `pandas / numpy / scikit-learn / statsmodels / matplotlib / pyreadstat / openpyxl`. The Shapley values are computed with the repository's own permutation-sampling implementation, so no external interpretability package is required.
 
 ```bash
 # 1) Core OOF ensemble prediction (invokes modeling/oof_worker.py automatically)
